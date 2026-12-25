@@ -7,8 +7,8 @@ import { ApiTags } from '@nestjs/swagger';
 @Controller('categories')
 @ApiTags('categories')
 export class CategoriesController {
-  constructor(private readonly categoriesService: CategoriesService) { }
-  
+  constructor(private readonly categoriesService: CategoriesService) {}
+
   @Get()
   findAll(@LangQuery() lang: Lang) {
     return this.categoriesService.findAll(lang);

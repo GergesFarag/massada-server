@@ -5,13 +5,10 @@ import type { Lang } from '../common/lang';
 
 @Controller('menu-items')
 export class MenuItemsController {
-  constructor(private readonly menuItemsService: MenuItemsService) { }
+  constructor(private readonly menuItemsService: MenuItemsService) {}
 
   @Get()
-  findAll(
-    @LangQuery() lang: Lang,
-    @Query('categoryId') categoryId?: string
-  ) {
+  findAll(@LangQuery() lang: Lang, @Query('categoryId') categoryId?: string) {
     return this.menuItemsService.findAll(lang, categoryId);
   }
 }
