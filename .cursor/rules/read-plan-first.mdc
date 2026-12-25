@@ -1,0 +1,10 @@
+---
+description: Read PLAN.md before answering any request in this project
+alwaysApply: true
+---
+
+# Read the plan first
+
+Before answering or changing anything in this project, read `PLAN.md`.
+
+Use that file as the source of truth for stack, features, API routes, and phases. Align the answer with it. If the request conflicts with the plan, say so and follow the plan unless the user explicitly changes it.

@@ -45,6 +45,7 @@ model MenuItem {
   category      Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   nameNl        String
   nameEn        String
+  imageUrl      String?
   price         Float
   descriptionNl String
   descriptionEn String
