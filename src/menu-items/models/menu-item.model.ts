@@ -3,6 +3,7 @@ export interface MenuItem {
   categoryId: string;
   nameNl: string;
   nameEn: string;
+  imageUrl: string | null;
   descriptionNl: string;
   descriptionEn: string;
   price: number;

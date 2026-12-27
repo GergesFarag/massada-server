@@ -18,6 +18,24 @@ enum Role {
   ADMIN
 }
 
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum Fulfillment {
+  PICKUP
+  DELIVERY
+}
+
+enum PaymentMethod {
+  CASH
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -26,6 +44,7 @@ model User {
   role         Role     @default(USER)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  orders       Order[]
 }
 
 model Category {
@@ -40,19 +59,52 @@ model Category {
 }
 
 model MenuItem {
-  id            String   @id @default(uuid())
+  id            String      @id @default(uuid())
   categoryId    String
-  category      Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   nameNl        String
   nameEn        String
   imageUrl      String?
   price         Float
   descriptionNl String
   descriptionEn String
-  isAvailable   Boolean  @default(true)
-  sortOrder     Int      @default(0)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  isAvailable   Boolean     @default(true)
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  orderItems    OrderItem[]
 
   @@index([categoryId])
+}
+
+model Order {
+  id            String        @id @default(uuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status        OrderStatus   @default(PENDING)
+  fulfillment   Fulfillment
+  address       String?
+  notes         String?
+  paymentMethod PaymentMethod @default(CASH)
+  total         Float
+  items         OrderItem[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id         String    @id @default(uuid())
+  orderId    String
+  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String?
+  menuItem   MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  quantity   Int
+  unitPrice  Float
+  nameNl     String
+  nameEn     String
+
+  @@index([orderId])
 }

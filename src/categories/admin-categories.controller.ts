@@ -41,7 +41,7 @@ export class AdminCategoriesController {
   }
 
   @Delete(':id')
-  remove(@Param(':id') id: string) {
+  remove(@Param('id') id: string) {
     return this.categoriesService.remove(id);
   }
 }

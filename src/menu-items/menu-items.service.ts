@@ -7,7 +7,7 @@ import { UpdateMenuItemDto } from './dto/update-menu-item.dto';
 
 @Injectable()
 export class MenuItemsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async findAll(lang: Lang, categoryId?: string) {
     const items = await this.prisma.menuItem.findMany({
@@ -58,10 +58,7 @@ export class MenuItemsService {
       categoryId: item.categoryId,
       name: lang === 'en' ? item.nameEn : item.nameNl,
       description: lang === 'en' ? item.descriptionEn : item.descriptionNl,
-      nameNl: item.nameNl,
-      nameEn: item.nameEn,
-      descriptionNl: item.descriptionNl,
-      descriptionEn: item.descriptionEn,
+      imageUrl: item.imageUrl,
       price: item.price,
       isAvailable: item.isAvailable,
       sortOrder: item.sortOrder,

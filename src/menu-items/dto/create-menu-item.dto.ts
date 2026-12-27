@@ -25,6 +25,11 @@ export class CreateMenuItemDto {
   @MinLength(2)
   nameEn: string;
 
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  imageUrl?: string;
+
   @ApiProperty()
   @IsString()
   descriptionNl: string;
