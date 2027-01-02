@@ -23,7 +23,7 @@ import { UpdateCategoryDto } from './dto/update-category.dto';
 @Roles(Role.ADMIN)
 @Controller('admin/categories')
 export class AdminCategoriesController {
-  constructor(private readonly categoriesService: CategoriesService) {}
+  constructor(private readonly categoriesService: CategoriesService) { }
 
   @Get()
   findAll() {

@@ -3,9 +3,20 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Lang } from '../common/lang';
 import { Order } from './models/order.model';
+import { OrderStatus } from '../generated/prisma/enums';
+
 
 @Injectable()
 export class OrderService {
+
+    private readonly allowedTransitions: Record<OrderStatus, OrderStatus[]> = {
+        PENDING: ['CONFIRMED', 'CANCELLED'],
+        CONFIRMED: ['PREPARING', 'CANCELLED'],
+        PREPARING: ['READY', 'CANCELLED'],
+        READY: ['COMPLETED'],
+        COMPLETED: [],
+        CANCELLED: []
+    };
 
     constructor(private readonly prisma: PrismaService) { }
 
@@ -67,6 +78,36 @@ export class OrderService {
             orderBy: { createdAt: 'desc' }
         });
         return orders.map((order) => this.mapOrder(order, lang));
+    }
+
+    //Admin Methods
+
+    async findAllAdmin(lang: Lang, status?: OrderStatus) {
+        const orders = await this.prisma.order.findMany({
+            where: status ? { status } : undefined,
+            include: { items: true },
+            orderBy: { createdAt: 'desc' }
+        });
+        return orders.map((order) => this.mapOrder(order, lang));
+    }
+
+    async updateStatus(orderId: string, nextStatus: OrderStatus) {
+        const order = await this.prisma.order.findUnique({
+            where: { id: orderId },
+        });
+        if (!order) {
+            throw new NotFoundException('Order not found');
+        }
+        if (!this.allowedTransitions[order.status].includes(nextStatus)) {
+            throw new BadRequestException(
+                `Cannot change status from ${order.status} to ${nextStatus}`,
+            );
+        }
+        return this.prisma.order.update({
+            where: { id: orderId },
+            data: { status: nextStatus },
+            include: { items: true }
+        })
     }
 
     private async getMenuItems(menuItemsIds: string[]) {
