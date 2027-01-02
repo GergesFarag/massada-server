@@ -47,6 +47,20 @@ export class MenuItemsService {
     return this.prisma.menuItem.update({ where: { id }, data: dto });
   }
 
+  async toggleFavorite(userId: string, menuItemId: string) {
+    const item = await this.prisma.menuItem.findUnique({
+      where: { id: menuItemId }
+    });
+    if (!item) throw new NotFoundException('Cannot find this menuItem');
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: {}
+    })
+  }
+
+  //Utils Methods
+
+
   async remove(id: string) {
     await this.ensureExists(id);
     return this.prisma.menuItem.delete({ where: { id } });

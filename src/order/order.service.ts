@@ -71,9 +71,9 @@ export class OrderService {
         return this.mapOrder(order, lang);
     }
 
-    async find(userId: string, lang: Lang) {
+    async find(userId: string, lang: Lang, status?: OrderStatus) {
         const orders = await this.prisma.order.findMany({
-            where: { userId },
+            where: { userId, status: status ? status : undefined },
             include: { items: true },
             orderBy: { createdAt: 'desc' }
         });

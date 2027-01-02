@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -7,6 +7,7 @@ import type { ReqUser } from '../auth/strategies/jwt.strategy';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { LangQuery } from '../common/decorators/lang.decorator';
 import type { Lang } from '../common/lang';
+import { OrderStatus } from '../generated/prisma/enums';
 
 @ApiTags('orders')
 @ApiBearerAuth()
@@ -21,8 +22,8 @@ export class OrderController {
   }
 
   @Get("me")
-  findMine(@CurrentUser() user: ReqUser, @LangQuery() lang: Lang) {
-    return this.orderService.find(user.id, lang);
+  findMine(@CurrentUser() user: ReqUser, @LangQuery() lang: Lang, @Query('status') status?: OrderStatus) {
+    return this.orderService.find(user.id, lang, status);
   }
 
   @Get(":id")
